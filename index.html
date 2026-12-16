@@ -1,313 +1,592 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rivéa — emails pour e-commerces</title>
-<meta name="claude:search" content="Site vitrine d'une agence d'emails et SMS automatiques pour boutiques en ligne françaises. Le visiteur découvre les relances installées, estime ses ventes perdues avec un calculateur et demande un audit gratuit. Style suisse noir, blanc et rouge, avec une maquette de boîte mail.">
-<meta name="description" content="Rivéa installe et gère les emails et SMS automatiques des e-commerces français. Audit gratuit, et les 2 premiers mois vous ne payez que sur les ventes en plus.">
+<title>Rivéa — Agence email &amp; SMS pour marques e-commerce</title>
+<meta name="claude:search" content="Site vitrine d'une agence d'emails et SMS pour marques e-commerce. Page sombre et ivoire avec accents rouges, grands titres en serif, démonstration animée, aperçu d'emails sur téléphone, calculateur de ventes perdues, tarifs et formulaire d'audit. Landing page d'agence de marketing de rétention.">
+<meta name="description" content="Rivéa conçoit et gère les emails et SMS automatiques des marques e-commerce : panier abandonné, bienvenue, réachat. Les 2 premiers mois, vous ne payez que sur les ventes en plus.">
+<meta name="theme-color" content="#0F0D0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F0D0C'/%3E%3Crect x='27' y='12' width='9' height='40' rx='2' fill='%23B5172B' transform='rotate(28 32 32)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);
---line:light-dark(#e6e6e6,#262626);--red:light-dark(#e4002b,#ff2d4f);--band:light-dark(#111,#1a1a1a);
---card:light-dark(#fff,#161616);--soft:light-dark(#f5f5f5,#141414)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+:root{--ink:#0F0D0C;--ink2:#171412;--ivory:#F4EFE7;--paper:#FBF8F3;--red:#B5172B;--red-hi:#F05561;--mute:#6B645B;--mute-d:#A9A196;--line:#E2DACE;--line-d:#2B2724;--serif:'Instrument Serif',Georgia,serif;--sans:'Geist',system-ui,-apple-system,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;--pad:clamp(20px,4.4vw,64px);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
-h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.02em}
-h2{font-size:clamp(30px,4.2vw,48px);letter-spacing:-.015em}
-h3{font-size:20px;line-height:1.2}
-p{margin:0}
-.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:36em}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
-.btn:hover{filter:brightness(1.08)}
-.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
-.small{font-size:13.5px;color:var(--mute)}
-section{padding:clamp(64px,9vw,120px) 0;border-top:4px solid var(--ink)}
+img,svg{display:block}
+::selection{background:var(--red);color:var(--ivory)}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-weight:400}
+em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--ivory);padding:10px 16px;z-index:100}.skip:focus{left:8px}
 
-/* nav */
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;gap:24px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:112%;font-size:21px;text-decoration:none}
-.logo i{width:22px;height:22px;background:var(--red);display:block}
-nav{margin-left:auto;display:flex;gap:22px;align-items:center}
-nav a{text-decoration:none;font-weight:600;font-size:15px}
-nav a:not(.btn):hover{color:var(--red)}
-nav .btn{min-height:44px;padding:0 18px}
-@media(max-width:760px){nav a:not(.btn){display:none}}
+/* signature : l'accent rouge */
+.wm{font-family:var(--serif);font-weight:400;line-height:1;letter-spacing:-.01em;text-decoration:none;display:inline-flex;align-items:baseline}
+.wm .e{position:relative}
+.wm .e::after{content:"";position:absolute;left:.19em;top:-.05em;width:.07em;height:.25em;background:var(--red);transform:rotate(28deg);border-radius:.01em}
+.slash{display:inline-block;width:.12em;height:.6em;background:var(--red);transform:rotate(28deg);vertical-align:.02em}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;border-radius:999px;font:500 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s}
+.btn .ar{transition:transform .3s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn-red{background:var(--red);color:var(--ivory)}.btn-red:hover{background:#9a1224}
+.btn-ghost{border-color:currentColor;opacity:.92}.btn-ghost:hover{opacity:1}
+.btn-ink{background:var(--ink);color:var(--ivory)}.btn-ink:hover{background:#2a2522}
+
+/* navigation */
+.nav{position:fixed;inset:0 0 auto;z-index:50;color:var(--ivory);transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(15,13,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line-d)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.nav .wm{font-size:34px}
+.nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0;font-size:14px}
+.nav ul a{text-decoration:none;opacity:.78;transition:opacity .2s}.nav ul a:hover{opacity:1}
+.nav .btn{min-height:44px;padding:0 20px;font-size:14px}
 
 /* hero */
-.hero{border:0;padding:clamp(40px,7vw,96px) 0 clamp(56px,8vw,110px)}
-.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 18px}
-.hero h1 em{font-style:normal;color:var(--red)}
-.hero .lead{margin-top:22px}
-@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+.hero{position:relative;background:var(--ink);color:var(--ivory);overflow:hidden;padding:150px 0 0;--mx:70%;--my:30%}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px circle at var(--mx) var(--my),rgba(181,23,43,.16),transparent 60%);pointer-events:none;transition:background .2s}
+.hero::after{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .wrap{position:relative;z-index:1}
+.hero .top{display:flex;justify-content:space-between;gap:20px;color:var(--mute-d);border-top:1px solid var(--line-d);padding-top:18px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(58px,10.6vw,168px);line-height:.9;letter-spacing:-.025em;margin:36px 0 0}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
+.hero h1 em{color:var(--red-hi)}
+@keyframes rise{to{transform:none}}
+.hero .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:64px;align-items:end;margin-top:48px;padding-bottom:72px}
+.hero .lead{font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#D9D2C7;max-width:560px;margin:0}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.hero .note{margin-top:22px;font-size:14px;color:var(--mute-d);display:flex;gap:10px;align-items:center}
+.fade{opacity:0;animation:fadeup 1s var(--ease) .5s forwards}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
-/* inbox mockup */
-.inbox{background:var(--card);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
-.inbox .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:700}
-.inbox .bar span{font-weight:500;font-size:13px;color:var(--mute)}
-.mail{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;padding:16px 18px;border-bottom:1px solid var(--line);align-items:start}
-.mail .t{font-size:12px;font-weight:700;background:var(--soft);padding:4px 8px;white-space:nowrap}
-.mail b{display:block;font-size:15.5px}
-.mail p{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mail .r{font-weight:800;color:var(--red);font-size:15px;white-space:nowrap}
-.inbox .tot{display:flex;justify-content:space-between;align-items:baseline;padding:18px;background:var(--band);color:#fff}
-.inbox .tot strong{font-size:clamp(28px,3.4vw,38px);font-stretch:112%}
-.inbox+.small{margin-top:10px}
+/* flux en direct */
+.feed{border:1px solid var(--line-d);border-radius:20px;background:rgba(23,20,18,.7);backdrop-filter:blur(8px);padding:20px}
+.feed-h{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute-d);font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--red-hi);box-shadow:0 0 0 0 rgba(240,85,97,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(240,85,97,0)}100%{box-shadow:0 0 0 0 rgba(240,85,97,0)}}
+.total{display:flex;align-items:baseline;justify-content:space-between;margin:14px 0 16px;padding-bottom:16px;border-bottom:1px solid var(--line-d)}
+.total b{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1;letter-spacing:-.02em}
+.total span{font-size:13px;color:var(--mute-d);max-width:130px;text-align:right;line-height:1.35}
+.cards{display:flex;flex-direction:column;gap:10px;height:252px;overflow:hidden;position:relative}
+.cards::after{content:"";position:absolute;inset:auto 0 0;height:60px;background:linear-gradient(transparent,rgba(23,20,18,.95));pointer-events:none}
+.card{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;background:#1E1A18;border:1px solid var(--line-d);animation:cardin .7s var(--ease)}
+@keyframes cardin{from{opacity:0;transform:translateY(-16px) scale(.97)}to{opacity:1;transform:none}}
+.card .ic{width:34px;height:34px;border-radius:10px;background:rgba(181,23,43,.18);display:grid;place-items:center}
+.card .ic .slash{height:15px;width:3.5px}
+.card p{margin:0;font-size:14px;line-height:1.3}
+.card small{display:block;font-size:12px;color:var(--mute-d);margin-top:3px}
+.card .amt{font-family:var(--mono);font-size:14px;color:#F2D3D6}
+.feed-f{margin:14px 0 0;font-size:12px;color:var(--mute-d)}
 
-/* chiffres */
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:48px}
-.facts div{border-top:1px solid var(--line);padding-top:18px}
-.facts strong{display:block;font-size:clamp(52px,7vw,92px);line-height:1;font-stretch:112%;color:var(--red);font-weight:800;margin-bottom:12px}
-@media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:end}
-@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+/* bandeau défilant */
+.marquee{background:var(--red);color:var(--ivory);overflow:hidden;padding:22px 0;white-space:nowrap}
+.marquee .tr{display:inline-flex;gap:0;animation:mq 38s linear infinite}
+.marquee span{font-family:var(--serif);font-style:italic;font-size:clamp(30px,3.6vw,52px);line-height:1;padding:0 28px;display:inline-flex;align-items:center;gap:56px}
+.marquee .slash{background:var(--ivory);height:.55em;width:.09em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative}
+.sec{padding:clamp(88px,11vw,160px) 0}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px;align-items:start;margin-bottom:clamp(48px,6vw,88px)}
+.sec-h .kicker{color:var(--red);display:flex;gap:12px;align-items:center;padding-top:1.4em}
+.sec-h h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,92px);line-height:.95;letter-spacing:-.02em;margin:0}
+.sec-h p{margin:0;color:var(--mute);max-width:520px}
+.dark{background:var(--ink);color:var(--ivory)}
+.dark .sec-h p{color:var(--mute-d)}
+.dark .sec-h .kicker{color:var(--red-hi)}
+
+/* constat */
+.facts{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.fact{padding:36px 28px 8px 0;border-right:1px solid var(--line);margin-right:28px}
+.fact:last-child{border-right:0;margin-right:0}
+.fact b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(64px,7.4vw,124px);line-height:.9;letter-spacing:-.03em}
+.fact:first-child b{color:var(--red)}
+.fact p{margin:14px 0 0;color:var(--mute);font-size:15px;max-width:300px}
+.fact cite{font-style:normal;font-size:12px;color:var(--mute)}
+
+/* méthode */
+.steps{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,120px)}
+.steps-nav{position:sticky;top:130px;align-self:start}
+.steps-nav ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-d)}
+.steps-nav li{display:flex;gap:22px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line-d);color:#5F5850;transition:color .5s}
+.steps-nav li .n{font-family:var(--mono);font-size:13px}
+.steps-nav li .t{font-family:var(--serif);font-size:clamp(32px,3.4vw,52px);line-height:1}
+.steps-nav li.on{color:var(--ivory)}
+.steps-nav li.on .n{color:var(--red-hi)}
+.step{min-height:72vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0;border-bottom:1px solid var(--line-d)}
+.step:last-child{border-bottom:0}
+.step .when{font-family:var(--mono);font-size:13px;color:var(--red-hi);letter-spacing:.08em;text-transform:uppercase}
+.step h3{font-family:var(--serif);font-weight:400;font-size:clamp(36px,3.8vw,60px);line-height:1;margin:18px 0 18px;letter-spacing:-.01em}
+.step p{color:#CFC7BB;max-width:520px;margin:0}
+.step ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.step li{display:flex;gap:14px;align-items:center;color:var(--ivory)}
+.step li .slash{flex-shrink:0;height:14px;width:3px}
 
 /* séquences */
-.seq{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,72px)}
-.seq li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:14px;padding:20px 0;border-top:1px solid var(--line)}
-.seq .n{font-weight:800;font-stretch:112%;font-size:28px;line-height:1;color:var(--red)}
-.seq p{color:var(--mute);margin-top:4px}
-@media(max-width:760px){.seq{grid-template-columns:minmax(0,1fr)}}
+.seq{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(40px,6vw,96px);align-items:start}
+.seq-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.seq-list button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:20px 4px;border-bottom:1px solid var(--line);transition:padding .35s var(--ease),color .3s}
+.seq-list .n{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.seq-list .t{font-family:var(--serif);font-size:clamp(26px,2.5vw,38px);line-height:1.05}
+.seq-list .w{font-size:13px;color:var(--mute);text-align:right}
+.seq-list button:hover{padding-left:14px}
+.seq-list button[aria-pressed="true"]{padding-left:14px}
+.seq-list button[aria-pressed="true"] .n{color:var(--red)}
+.seq-list button[aria-pressed="true"] .t{font-style:italic}
+.seq-list button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.phone-wrap{position:sticky;top:110px}
+.phone{width:100%;max-width:380px;aspect-ratio:9/18.5;border-radius:52px;background:var(--ink);padding:12px;box-shadow:0 40px 80px -30px rgba(15,13,12,.45),0 0 0 1px #2c2724 inset}
+.screen{height:100%;border-radius:42px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+.inbox{padding:46px 22px 16px;border-bottom:1px solid var(--line);background:#fff}
+.inbox .from{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.inbox .from span:last-child{font-weight:400;color:var(--mute)}
+.inbox .subj{font-size:15px;margin-top:4px;font-weight:500}
+.inbox .pre{font-size:13px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mail{flex:1;padding:24px 22px;display:flex;flex-direction:column;gap:16px;text-align:center;transition:opacity .35s,transform .35s var(--ease)}
+.mail.swap{opacity:0;transform:translateY(10px)}
+.mail .brand{font-size:10px;letter-spacing:.34em;font-weight:600}
+.mail .visual{flex:1;min-height:110px;border-radius:14px;background:linear-gradient(135deg,#E8DFD1,#D9CDBB);position:relative;overflow:hidden}
+.mail .visual::after{content:"";position:absolute;width:58%;aspect-ratio:1;border-radius:50%;left:21%;top:16%;background:radial-gradient(circle at 35% 30%,#F4EEE5,#CDBEA8)}
+.mail h4{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.02;margin:0}
+.mail p{font-size:13px;line-height:1.5;color:var(--mute);margin:0}
+.mail .cta{background:var(--ink);color:var(--paper);font-size:11px;letter-spacing:.18em;font-weight:600;padding:14px;border-radius:999px}
+.seq-cap{font-size:13px;color:var(--mute);margin-top:16px;text-align:center}
 
 /* calculateur */
-.calc{background:var(--band);color:#fff;border-top:0}
-.calc .lead{color:#bdbdbd}
-.calc .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);margin-top:44px}
-@media(max-width:900px){.calc .grid{grid-template-columns:minmax(0,1fr)}}
-.field{margin-bottom:26px}
-.field label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px}
-.field output{color:#ff4d6a;font-stretch:112%}
-input[type=range]{width:100%;height:44px;accent-color:#ff2d4f;background:transparent}
-.res{border-top:1px solid #333;padding-top:22px}
-.res strong{display:block;font-size:clamp(44px,6.5vw,84px);font-stretch:112%;line-height:1;color:#ff4d6a;margin:8px 0 16px}
-.res .rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #2a2a2a}
-.res .rows b{white-space:nowrap}
-.calc .small{color:#9a9a9a;margin-top:16px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.sl{padding:26px 0;border-bottom:1px solid var(--line-d)}
+.sl:first-child{border-top:1px solid var(--line-d)}
+.sl label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:15px;color:#CFC7BB}
+.sl output{font-family:var(--serif);font-size:36px;color:var(--ivory);line-height:1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin-top:14px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,var(--red-hi) var(--p,50%),#3A3430 var(--p,50%))}
+input[type=range]::-moz-range-track{height:2px;background:#3A3430}
+input[type=range]::-moz-range-progress{height:2px;background:var(--red-hi)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ivory);margin-top:-10px;box-shadow:0 0 0 6px rgba(240,85,97,.18);transition:box-shadow .2s}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--ivory);box-shadow:0 0 0 6px rgba(240,85,97,.18)}
+input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 10px rgba(240,85,97,.25)}
+.res{border:1px solid var(--line-d);border-radius:28px;padding:clamp(28px,3.4vw,48px);background:var(--ink2)}
+.res .kicker{color:var(--mute-d)}
+.res .big{font-family:var(--serif);font-size:clamp(52px,6vw,96px);line-height:.95;letter-spacing:-.02em;margin:18px 0 6px}
+.res .big em{color:var(--red-hi)}
+.res .per{color:var(--mute-d);font-size:15px}
+.rows{margin-top:28px;border-top:1px solid var(--line-d)}
+.rows div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line-d);font-size:15px;color:#CFC7BB}
+.rows b{font-family:var(--mono);font-weight:400;color:var(--ivory)}
+.res small{display:block;margin-top:18px;color:var(--mute-d);font-size:12px;line-height:1.5}
 
-/* étapes */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:48px;counter-reset:s}
-.steps div{border-top:4px solid var(--red);padding-top:20px}
-.steps em{font-style:normal;font-weight:700;color:var(--red);font-size:14px;display:block;margin-bottom:8px}
-.steps p{color:var(--mute);margin-top:10px}
-@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* tarifs */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.plan{border:1px solid var(--line);border-radius:28px;padding:34px 30px;display:flex;flex-direction:column;background:var(--paper);transition:transform .5s var(--ease),box-shadow .5s}
+.plan:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(15,13,12,.25)}
+.plan.hot{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.plan .nm{display:flex;justify-content:space-between;align-items:center}
+.plan .nm h3{font-family:var(--serif);font-weight:400;font-size:40px;margin:0;line-height:1}
+.badge{font-size:12px;font-weight:500;background:var(--red);color:var(--ivory);padding:6px 12px;border-radius:999px}
+.plan .pr{font-family:var(--serif);font-size:64px;line-height:1;margin:28px 0 4px;letter-spacing:-.02em}
+.plan .pr small{font-family:var(--sans);font-size:15px;letter-spacing:0;color:var(--mute)}
+.plan.hot .pr small,.plan.hot .sub{color:var(--mute-d)}
+.plan .sub{color:var(--mute);font-size:15px;margin:0}
+.plan .com{margin:22px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
+.plan.hot .com{border-color:var(--line-d)}
+.plan .com b{font-family:var(--serif);font-weight:400;font-size:30px;margin-right:8px;vertical-align:-3px}
+.plan ul{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:11px;font-size:15px}
+.plan li{display:flex;gap:12px;align-items:center}
+.plan li .slash{height:13px;width:3px;flex-shrink:0}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan.hot .btn{background:var(--ivory);color:var(--ink)}
+.formula{margin-top:56px;display:grid;grid-template-columns:auto auto auto auto auto;justify-content:start;align-items:center;gap:22px;padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.formula .term{font-family:var(--serif);font-size:clamp(22px,2.2vw,32px);line-height:1.1}
+.formula .term small{display:block;font-family:var(--sans);font-size:13px;color:var(--mute);margin-top:6px}
+.formula .op{font-family:var(--mono);font-size:26px;color:var(--red)}
+.fine{margin-top:20px;font-size:14px;color:var(--mute);max-width:860px}
 
-/* prix */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:48px;border:1px solid var(--line)}
-.plan{padding:30px clamp(20px,2.4vw,32px);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.plan:first-child{border-left:0;background:var(--soft);box-shadow:inset 0 4px 0 var(--red)}
-.plan .tag{align-self:flex-start;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
-.plan .p{font-size:clamp(34px,3.6vw,46px);font-weight:800;font-stretch:112%;line-height:1}
-.plan .p small{font-size:16px;font-weight:600;color:var(--mute);font-stretch:100%}
-.plan ul{margin:0;padding-left:1.1em;color:var(--mute)}
-.plan ul li{margin:4px 0}
-.plan .btn{margin-top:auto}
-@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan{border-left:0;border-top:1px solid var(--line)}.plan:first-child{border-top:0}}
-.note{margin-top:22px;max-width:60em}
-
-/* faq */
-.faq{margin-top:40px;border-top:1px solid var(--line)}
-details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-weight:700;font-size:18px;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--red);font-size:26px;line-height:1;font-weight:800}
-details[open] summary::after{content:"–"}
-details p{color:var(--mute);padding:0 0 22px;max-width:62em}
+/* FAQ */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:26px 0;font-family:var(--serif);font-size:clamp(24px,2.3vw,34px);line-height:1.15}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pl{flex-shrink:0;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .4s var(--ease),background .3s}
+.faq summary .pl::before,.faq summary .pl::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.faq summary .pl::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary .pl{transform:rotate(45deg);background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.faq details p{margin:0 0 28px;color:var(--mute);max-width:680px}
 
 /* audit */
-.audit{background:var(--red);color:#fff;border-top:0}
-.audit .lead{color:#ffe1e6}
-.audit .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
-@media(max-width:900px){.audit .w{grid-template-columns:minmax(0,1fr)}}
-.audit ul{margin:24px 0 0;padding-left:1.1em}
-.audit li{margin:6px 0}
-form{background:#fff;color:#111;padding:clamp(22px,3vw,34px);display:grid;gap:16px}
-form label{display:grid;gap:6px;font-weight:700;font-size:15px}
-form input{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border:1.5px solid #cfcfcf;background:#fff;color:#111;border-radius:0}
-form input:focus-visible{outline:3px solid #111;outline-offset:0;border-color:#111}
-form .btn{background:#111;width:100%}
-form .small{color:#555}
-#ok{display:none;background:#111;color:#fff;padding:14px;font-weight:600}
+.audit{background:var(--red);color:var(--ivory);overflow:hidden}
+.audit .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,96px);align-items:center}
+.audit h2{font-family:var(--serif);font-weight:400;font-size:clamp(56px,8vw,128px);line-height:.9;letter-spacing:-.025em;margin:20px 0 28px}
+.audit .kicker{color:#F7D6D9}
+.audit ul{list-style:none;padding:0;margin:0;display:grid;gap:14px;font-size:17px}
+.audit li{display:flex;gap:14px;align-items:center}
+.audit li .slash{background:var(--ivory);height:14px;width:3px;flex-shrink:0}
+.form{background:var(--ink);border-radius:28px;padding:clamp(28px,3.4vw,44px);display:grid;gap:18px}
+.form label{display:grid;gap:8px;font-size:14px;color:#CFC7BB}
+.form input{font:inherit;font-size:16px;color:var(--ivory);background:transparent;border:0;border-bottom:1px solid #4A433E;padding:10px 0;border-radius:0;transition:border-color .3s}
+.form input:focus{outline:none;border-color:var(--red-hi)}
+.form input::placeholder{color:#6F6760}
+.form .btn{justify-content:center;margin-top:8px}
+.form small{color:var(--mute-d);font-size:12px;line-height:1.5}
+.ok{display:none;font-size:14px;color:#F2D3D6;margin:0}
 
-footer{border-top:4px solid var(--ink);padding:40px 0 60px}
-footer .w{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:flex-start}
-footer p{color:var(--mute);font-size:14px}
+/* pied de page */
+footer{background:var(--ink);color:var(--ivory);padding:96px 0 32px;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:48px;padding-bottom:56px;border-bottom:1px solid var(--line-d)}
+.fgrid h3{font-family:var(--serif);font-weight:400;font-size:clamp(36px,3.6vw,56px);line-height:1;margin:0 0 24px}
+.fgrid h4{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute-d);margin:0 0 16px}
+.fgrid p,.fgrid li{font-size:14px;color:#CFC7BB;margin:0}
+.fgrid ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.fgrid a{text-decoration:none}.fgrid a:hover{color:var(--ivory)}
+.giant{font-size:clamp(120px,30vw,440px);display:flex;justify-content:center;margin:40px 0 0;line-height:.8;letter-spacing:-.03em;color:var(--ivory)}
+.legal{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12px;color:var(--mute-d);margin-top:36px}
+
+/* apparition au défilement */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+@media (max-width:980px){
+.nav ul{display:none}
+.hero .row,.sec-h,.steps,.seq,.calc,.faq,.audit .grid,.fgrid{grid-template-columns:1fr}
+.hero .row{gap:40px}
+.facts{grid-template-columns:1fr 1fr}
+.fact{margin-right:0;padding-right:20px;border-right:0;border-bottom:1px solid var(--line);padding-bottom:28px}
+.steps-nav{position:static;display:none}
+.step{min-height:0}
+.phone-wrap{position:static;display:flex;flex-direction:column;align-items:center}
+.plans{grid-template-columns:1fr}
+.formula{grid-template-columns:1fr;gap:10px}
+}
+@media (max-width:560px){
+body{font-size:16px}
+.nav .wm{font-size:30px}
+.nav .btn{padding:0 16px;font-size:13px}
+.hero{padding-top:118px}
+.hero .top span:last-child{display:none}
+.facts{grid-template-columns:1fr}
+.seq-list button{grid-template-columns:36px minmax(0,1fr)}
+.seq-list .w{display:none}
+.total b{font-size:42px}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+.rv{opacity:1;transform:none}
+.marquee .tr{animation:none}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 
-<header>
-<div class="w">
-<a class="logo" href="#top" aria-label="Rivéa, retour en haut"><i></i>Rivéa</a>
-<nav aria-label="Navigation principale">
-<a href="#relances">Ce qu'on installe</a>
-<a href="#calcul">Calculateur</a>
-<a href="#prix">Prix</a>
-<a href="#faq">Questions</a>
-<a class="btn" href="#audit">Audit gratuit</a>
-</nav>
+<header class="nav" id="nav">
+<div class="wrap">
+<a class="wm" href="#top" aria-label="Rivéa, retour en haut"><span aria-hidden="true">riv<span class="e">e</span>a</span></a>
+<nav aria-label="Navigation principale"><ul>
+<li><a href="#methode">Méthode</a></li>
+<li><a href="#sequences">Séquences</a></li>
+<li><a href="#calcul">Calculateur</a></li>
+<li><a href="#tarifs">Tarifs</a></li>
+<li><a href="#faq">Questions</a></li>
+</ul></nav>
+<a class="btn btn-red" href="#audit">Audit offert</a>
 </div>
 </header>
 
-<main id="top">
-<section class="hero">
-<div class="w">
-<div>
-<h1>Vos visiteurs partent sans acheter. <em>On les fait revenir.</em></h1>
-<p class="lead">Rivéa installe et gère les emails et SMS automatiques des boutiques en ligne : panier abandonné, bienvenue, réachat, clients inactifs. Vous payez déjà pour faire venir ce trafic ; on transforme ceux qui repartent en ventes.</p>
-<div class="acts">
-<a class="btn" href="#audit">Recevoir mon audit gratuit</a>
-<a class="btn ghost" href="#calcul">Estimer mes ventes perdues</a>
+<main id="contenu">
+<section class="hero" id="top">
+<div class="wrap">
+<div class="top kicker fade"><span>Agence email &amp; SMS · Marques e-commerce</span><span>Capbreton · France</span></div>
+<h1><span class="ln"><span>Le premier achat</span></span><span class="ln"><span>n'est qu'un <em>début.</em></span></span></h1>
+<div class="row">
+<div class="fade">
+<p class="lead">Rivéa conçoit et gère les emails et SMS automatiques des marques e-commerce. Vous payez déjà pour attirer des visiteurs : nous faisons revenir ceux qui partent, et ceux qui ont déjà acheté.</p>
+<div class="ctas">
+<a class="btn btn-red" href="#audit">Recevoir mon audit offert <span class="ar" aria-hidden="true">→</span></a>
+<a class="btn btn-ghost" href="#calcul">Estimer mes ventes perdues</a>
 </div>
-<p class="small">Les 2 premiers mois, vous ne payez que sur les ventes en plus. S'il n'y en a pas, vous ne payez rien.</p>
+<p class="note"><span class="slash" aria-hidden="true"></span>Les 2 premiers mois, vous ne payez que sur les ventes en plus.</p>
 </div>
-<div>
-<div class="inbox" aria-label="Exemple de séquence de relance">
-<div class="bar">Panier abandonné <span>séquence automatique</span></div>
-<div class="mail"><span class="t">+1 h</span><div><b>Votre panier vous attend</b><p>Le pull Aran en laine recyclée est toujours là.</p></div><span class="r">+64 €</span></div>
-<div class="mail"><span class="t">+24 h</span><div><b>Plus que 2 tailles M</b><p>Ils partent vite cette semaine. On vous le garde ?</p></div><span class="r">+128 €</span></div>
-<div class="mail"><span class="t">+72 h</span><div><b>−10 % jusqu'à ce soir minuit</b><p>Un petit coup de pouce pour finaliser votre commande.</p></div><span class="r">+57 €</span></div>
-<div class="mail"><span class="t">J+7</span><div><b>Comment entretenir votre pull</b><p>3 gestes simples, et ce qui va parfaitement avec.</p></div><span class="r">+39 €</span></div>
-<div class="tot"><span>Ventes récupérées</span><strong>288 €</strong></div>
+<div class="feed fade" aria-label="Démonstration animée de ventes récupérées par des emails automatiques">
+<div class="feed-h"><span class="live"><i aria-hidden="true"></i>Démonstration</span><span>Ce mois-ci</span></div>
+<div class="total"><b id="tot" aria-live="off">0 €</b><span>récupérés par les séquences</span></div>
+<div class="cards" id="cards" aria-hidden="true"></div>
+<p class="feed-f">Exemple illustratif, pas un résultat client.</p>
 </div>
-<p class="small">Exemple illustratif, pas un résultat client.</p>
 </div>
 </div>
 </section>
 
-<section id="probleme">
-<div class="w">
-<div class="two">
-<h2>Le trafic coûte de plus en plus cher. La plupart repart les mains vides.</h2>
-<p class="lead">Beaucoup de boutiques se contentent de l'email de panier abandonné proposé par défaut. Le reste du parcours n'envoie rien. C'est là que se perdent les ventes.</p>
+<div class="marquee" aria-hidden="true"><div class="tr">
+<span>Bienvenue<i class="slash"></i>Panier abandonné<i class="slash"></i>Après-achat<i class="slash"></i>Réachat<i class="slash"></i>Clients inactifs<i class="slash"></i>VIP<i class="slash"></i>Demande d'avis<i class="slash"></i></span>
+<span>Bienvenue<i class="slash"></i>Panier abandonné<i class="slash"></i>Après-achat<i class="slash"></i>Réachat<i class="slash"></i>Clients inactifs<i class="slash"></i>VIP<i class="slash"></i>Demande d'avis<i class="slash"></i></span>
+</div></div>
+
+<section class="sec" aria-labelledby="t-constat">
+<div class="wrap">
+<div class="sec-h">
+<div class="kicker rv"><span class="slash" aria-hidden="true"></span>Le constat</div>
+<div>
+<h2 id="t-constat" class="rv">Le trafic coûte cher. <em>La plupart repart</em> les mains vides.</h2>
+</div>
 </div>
 <div class="facts">
-<div><strong>≈70 %</strong><p>des paniers en ligne sont abandonnés avant le paiement, en moyenne (Baymard Institute, compilation d'études).</p></div>
-<div><strong>10</strong><p>séquences automatiques qu'on installe, là où la plupart des boutiques en ont une ou deux.</p></div>
-<div><strong>3 sem.</strong><p>pour tout installer. Ensuite, les relances tournent seules, 24 h sur 24.</p></div>
+<div class="fact rv"><b><span data-count="70">0</span> %</b><p>des paniers en ligne sont abandonnés avant le paiement, en moyenne.</p><cite>Baymard Institute, compilation d'études</cite></div>
+<div class="fact rv d1"><b data-count="10">0</b><p>séquences automatiques installées, là où la plupart des boutiques en ont une ou deux.</p></div>
+<div class="fact rv d2"><b><span data-count="3">0</span> sem.</b><p>pour tout installer. Ensuite, tout tourne seul.</p></div>
+<div class="fact rv d3"><b>24/7</b><p>Vos emails vendent pendant que vous dormez, sans budget pub en plus.</p></div>
 </div>
 </div>
 </section>
 
-<section id="relances">
-<div class="w">
-<div class="two">
-<h2>Ce qu'on installe dans votre boutique</h2>
-<p class="lead">Sur votre outil actuel (Shopify Email, Klaviyo, Brevo…). On écrit, on met en page à vos couleurs, on programme. Vous validez chaque email.</p>
+<section class="sec dark" id="methode" aria-labelledby="t-methode">
+<div class="wrap">
+<div class="sec-h">
+<div class="kicker rv"><span class="slash" aria-hidden="true"></span>La méthode</div>
+<h2 id="t-methode" class="rv">Trois temps. <em>Trente minutes</em> de votre temps.</h2>
 </div>
-<ol class="seq" id="seq"></ol>
-</div>
-</section>
-
-<section class="calc" id="calcul">
-<div class="w">
-<h2>Combien vous perdez chaque mois ?</h2>
-<p class="lead" style="margin-top:18px">Déplacez les curseurs. Le calcul ne porte que sur les paniers abandonnés, avec des hypothèses prudentes.</p>
-<div class="grid">
-<div>
-<div class="field"><label for="v">Visiteurs par mois <output id="vo"></output></label><input id="v" type="range" min="5000" max="500000" step="5000" value="60000"></div>
-<div class="field"><label for="c">Taux de conversion <output id="co"></output></label><input id="c" type="range" min="0.5" max="4" step="0.1" value="1.5"></div>
-<div class="field"><label for="p">Panier moyen <output id="po"></output></label><input id="p" type="range" min="20" max="300" step="5" value="65"></div>
-</div>
-<div class="res" aria-live="polite">
-<span>Ventes récupérables par mois</span>
-<strong id="out"></strong>
-<div class="rows" id="rows"></div>
-<p class="small">Hypothèses : 70 % des paniers abandonnés (Baymard) ; 5 à 10 % récupérés avec 3 relances. Estimation indicative, pas une promesse de résultat.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section id="methode">
-<div class="w">
-<h2>Comment ça se passe</h2>
 <div class="steps">
-<div><em>Jour 1</em><h3>Audit gratuit</h3><p>On teste votre boutique comme un client : inscription, panier abandonné, achat. Vous recevez 2 pages avec ce qui manque, ce que ça coûte, et 3 emails refaits à vos couleurs.</p></div>
-<div><em>Semaines 1 à 3</em><h3>Installation</h3><p>Pop-up d'inscription, 10 séquences, tri des contacts. Vous nous donnez un accès collaborateur, vous validez les emails. 30 minutes de votre temps au total.</p></div>
-<div><em>Chaque mois</em><h3>Gestion et résultats</h3><p>4 à 8 campagnes par mois, tests, et un rapport d'une page : ce que les emails ont rapporté par rapport à avant.</p></div>
+<div class="steps-nav" aria-hidden="true"><ol id="stepsnav">
+<li class="on"><span class="n">01</span><span class="t">Audit offert</span></li>
+<li><span class="n">02</span><span class="t">Installation</span></li>
+<li><span class="n">03</span><span class="t">Gestion</span></li>
+</ol></div>
+<div>
+<article class="step" data-step="0">
+<span class="when">Jour 1</span>
+<h3>On teste votre boutique comme un vrai client.</h3>
+<p>Inscription, panier abandonné, achat : on note chaque email reçu, ou pas reçu. Vous recevez une synthèse claire avec ce qui manque, ce que ça coûte, et trois emails refaits à vos couleurs.</p>
+<ul><li><span class="slash" aria-hidden="true"></span>Les relances manquantes, testées une par une</li><li><span class="slash" aria-hidden="true"></span>L'estimation des ventes perdues chaque mois</li><li><span class="slash" aria-hidden="true"></span>Trois emails refaits, prêts à l'emploi</li></ul>
+</article>
+<article class="step" data-step="1">
+<span class="when">Semaines 1 à 3</span>
+<h3>On installe tout, sur vos outils.</h3>
+<p>Shopify Email, Klaviyo, Brevo : on garde votre outil. On écrit, on met en page à vos couleurs, on programme. Vous validez chaque email avant envoi.</p>
+<ul><li><span class="slash" aria-hidden="true"></span>Pop-up d'inscription avec offre</li><li><span class="slash" aria-hidden="true"></span>10 séquences automatiques</li><li><span class="slash" aria-hidden="true"></span>Vos contacts triés : nouveaux, acheteurs, fidèles, inactifs</li></ul>
+</article>
+<article class="step" data-step="2">
+<span class="when">Chaque mois</span>
+<h3>On pilote, on teste, on rend des comptes.</h3>
+<p>Quatre à huit campagnes par mois, des tests sur les objets, les offres et les heures d'envoi. Et un rapport d'une page : ce que les emails ont rapporté par rapport à avant.</p>
+<ul><li><span class="slash" aria-hidden="true"></span>4 à 8 campagnes par mois</li><li><span class="slash" aria-hidden="true"></span>Tests A/B continus</li><li><span class="slash" aria-hidden="true"></span>Rapport mensuel d'une page</li></ul>
+</article>
+</div>
 </div>
 </div>
 </section>
 
-<section id="prix">
-<div class="w">
-<div class="two">
-<h2>Vous payez sur ce qu'on vous rapporte</h2>
-<p class="lead">Un fixe pour le travail, une commission sur le chiffre d'affaires email en plus par rapport à avant notre arrivée. Pas de ventes en plus, pas de commission.</p>
+<section class="sec" id="sequences" aria-labelledby="t-seq">
+<div class="wrap">
+<div class="sec-h">
+<div class="kicker rv"><span class="slash" aria-hidden="true"></span>Les séquences</div>
+<div>
+<h2 id="t-seq" class="rv">Dix moments où <em>un client revient.</em></h2>
+<p class="rv d1" style="margin-top:20px">Cliquez sur une séquence pour voir l'email qui part, et quand.</p>
+</div>
+</div>
+<div class="seq">
+<ul class="seq-list" id="seqlist"></ul>
+<div class="phone-wrap rv">
+<div class="phone" aria-live="polite">
+<div class="screen">
+<div class="inbox"><div class="from"><span>Votre marque</span><span id="m-when">maintenant</span></div><div class="subj" id="m-subj"></div><div class="pre" id="m-pre"></div></div>
+<div class="mail" id="mail"><div class="brand">VOTRE MARQUE</div><div class="visual" aria-hidden="true"></div><h4 id="m-h"></h4><p id="m-p"></p><div class="cta" id="m-cta"></div></div>
+</div>
+</div>
+<p class="seq-cap">Exemples de textes, réécrits pour chaque marque.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec dark" id="calcul" aria-labelledby="t-calc">
+<div class="wrap">
+<div class="sec-h">
+<div class="kicker rv"><span class="slash" aria-hidden="true"></span>Calculateur</div>
+<div>
+<h2 id="t-calc" class="rv">Combien perdez-vous <em>chaque mois ?</em></h2>
+<p class="rv d1" style="margin-top:20px">Déplacez les curseurs. Le calcul ne porte que sur les paniers abandonnés, avec des hypothèses prudentes.</p>
+</div>
+</div>
+<div class="calc">
+<div>
+<div class="sl"><label for="v">Visiteurs par mois <output id="vo" for="v"></output></label><input id="v" type="range" min="5000" max="500000" step="5000" value="60000"></div>
+<div class="sl"><label for="c">Taux de conversion <output id="co" for="c"></output></label><input id="c" type="range" min="0.5" max="4" step="0.1" value="1.5"></div>
+<div class="sl"><label for="p">Panier moyen <output id="po" for="p"></output></label><input id="p" type="range" min="20" max="300" step="5" value="65"></div>
+</div>
+<div class="res rv">
+<span class="kicker">Ventes récupérables par mois</span>
+<div class="big" id="out" aria-live="polite"></div>
+<div class="per">soit <span id="year"></span> sur un an</div>
+<div class="rows" id="rows"></div>
+<small>Hypothèses : 70 % des paniers abandonnés (Baymard) ; 5 à 10 % récupérés avec trois relances. Estimation indicative, pas une promesse de résultat.</small>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="tarifs" aria-labelledby="t-prix">
+<div class="wrap">
+<div class="sec-h">
+<div class="kicker rv"><span class="slash" aria-hidden="true"></span>Tarifs</div>
+<div>
+<h2 id="t-prix" class="rv">Vous payez sur <em>ce qu'on vous rapporte.</em></h2>
+<p class="rv d1" style="margin-top:20px">Un fixe pour le travail, une commission sur les ventes email en plus par rapport à avant notre arrivée. Pas de ventes en plus, pas de commission.</p>
+</div>
 </div>
 <div class="plans">
-<div class="plan"><span class="tag">3 places</span><h3>Lancement</h3><div class="p">0 € <small>de fixe, 2 mois</small></div><p>puis formule Standard</p><ul><li>15 % des ventes email en plus</li><li>Installation complète offerte</li><li>Engagement 3 mois</li></ul><a class="btn" href="#audit">Demander l'audit</a></div>
-<div class="plan"><h3>Standard</h3><div class="p">1 200 € <small>HT / mois</small></div><p>Boutiques de 1 à 5 M€ de CA</p><ul><li>10 % des ventes email en plus</li><li>10 séquences + 4 à 8 campagnes/mois</li><li>Rapport mensuel</li></ul><a class="btn ghost" href="#audit">Demander l'audit</a></div>
-<div class="plan"><h3>Premium</h3><div class="p">2 500 € <small>HT / mois</small></div><p>Boutiques de 5 à 20 M€ de CA</p><ul><li>8 % des ventes email en plus</li><li>SMS inclus</li><li>Vidéos publicitaires courtes</li></ul><a class="btn ghost" href="#audit">Demander l'audit</a></div>
+<article class="plan hot rv">
+<div class="nm"><h3>Lancement</h3><span class="badge">3 places</span></div>
+<div class="pr">0 € <small>de fixe, 2 mois</small></div>
+<p class="sub">puis formule Standard</p>
+<div class="com"><b>15&nbsp;%</b> des ventes email en plus</div>
+<ul><li><span class="slash" aria-hidden="true"></span>Installation complète offerte</li><li><span class="slash" aria-hidden="true"></span>10 séquences automatiques</li><li><span class="slash" aria-hidden="true"></span>Engagement 3 mois</li></ul>
+<a class="btn" href="#audit">Demander l'audit</a>
+</article>
+<article class="plan rv d1">
+<div class="nm"><h3>Standard</h3></div>
+<div class="pr">1 200 € <small>HT / mois</small></div>
+<p class="sub">Boutiques de 1 à 5 M€ de CA</p>
+<div class="com"><b>10&nbsp;%</b> des ventes email en plus</div>
+<ul><li><span class="slash" aria-hidden="true"></span>10 séquences automatiques</li><li><span class="slash" aria-hidden="true"></span>4 à 8 campagnes par mois</li><li><span class="slash" aria-hidden="true"></span>Rapport mensuel</li></ul>
+<a class="btn btn-ink" href="#audit">Demander l'audit</a>
+</article>
+<article class="plan rv d2">
+<div class="nm"><h3>Premium</h3></div>
+<div class="pr">2 500 € <small>HT / mois</small></div>
+<p class="sub">Boutiques de 5 à 20 M€ de CA</p>
+<div class="com"><b>8&nbsp;%</b> des ventes email en plus</div>
+<ul><li><span class="slash" aria-hidden="true"></span>Tout le Standard</li><li><span class="slash" aria-hidden="true"></span>SMS inclus</li><li><span class="slash" aria-hidden="true"></span>Vidéos publicitaires courtes</li></ul>
+<a class="btn btn-ink" href="#audit">Demander l'audit</a>
+</article>
 </div>
-<p class="small note">Ventes email en plus = chiffre d'affaires attribué aux emails et SMS par votre outil, moins la moyenne des 3 mois précédant notre arrivée. Installation offerte avec 3 mois d'engagement, sinon 1 500 € HT. Commission plafonnable.</p>
+<div class="formula rv" aria-label="Calcul de la commission">
+<div class="term">Ventes email<small>après notre arrivée</small></div>
+<div class="op" aria-hidden="true">−</div>
+<div class="term">Moyenne des 3 mois<small>avant notre arrivée</small></div>
+<div class="op" aria-hidden="true">=</div>
+<div class="term"><em>Base de la commission</em><small>d'après les chiffres de votre propre outil</small></div>
+</div>
+<p class="fine">Installation offerte avec 3 mois d'engagement, sinon 1 500 € HT. Commission plafonnable pour les plus grandes marques.</p>
 </div>
 </section>
 
-<section id="faq">
-<div class="w">
-<h2>Vos questions</h2>
-<div class="faq" id="faqs"></div>
+<section class="sec" id="faq" aria-labelledby="t-faq" style="padding-top:0">
+<div class="wrap faq">
+<div class="sec-h" style="display:block;margin:0">
+<div class="kicker rv"><span class="slash" aria-hidden="true"></span>Questions</div>
+<h2 id="t-faq" class="rv" style="margin-top:20px">Ce qu'on nous <em>demande.</em></h2>
+</div>
+<div id="faqs"></div>
 </div>
 </section>
 
-<section class="audit" id="audit">
-<div class="w">
+<section class="sec audit" id="audit" aria-labelledby="t-audit">
+<div class="wrap grid">
 <div>
-<h2>Votre audit gratuit en 48 h</h2>
-<p class="lead" style="margin-top:18px">On teste votre boutique comme un vrai client et on vous envoie ce qu'on a trouvé. Sans engagement.</p>
-<ul>
-<li>Les relances qui manquent, testées une par une</li>
-<li>L'estimation des ventes perdues chaque mois</li>
-<li>3 emails refaits à vos couleurs</li>
-</ul>
+<div class="kicker rv">Sans engagement</div>
+<h2 id="t-audit" class="rv">Votre audit, <em>offert.</em> En 48 h.</h2>
+<ul class="rv d1"><li><span class="slash" aria-hidden="true"></span>Les relances qui manquent, testées une par une</li><li><span class="slash" aria-hidden="true"></span>L'estimation des ventes perdues chaque mois</li><li><span class="slash" aria-hidden="true"></span>Trois emails refaits à vos couleurs</li></ul>
 </div>
-<form id="f" novalidate>
+<form class="form rv d1" id="f" novalidate>
 <label>Votre prénom<input name="prenom" autocomplete="given-name" required></label>
 <label>Email professionnel<input name="email" type="email" autocomplete="email" required></label>
 <label>Adresse de votre boutique<input name="site" type="url" inputmode="url" placeholder="https://" required></label>
-<button class="btn" type="submit">Recevoir mon audit gratuit</button>
-<p id="ok" role="status"></p>
-<p class="small">Vos informations servent uniquement à préparer et envoyer votre audit. Aucune revente, aucune newsletter sans votre accord.</p>
+<button class="btn btn-red" type="submit">Recevoir mon audit offert <span class="ar" aria-hidden="true">→</span></button>
+<p class="ok" id="ok" role="status"></p>
+<small>Vos informations servent uniquement à préparer et envoyer votre audit. Aucune revente, aucune newsletter sans votre accord.</small>
 </form>
 </div>
 </section>
 </main>
 
 <footer>
-<div class="w">
-<div><a class="logo" href="#top"><i></i>Rivéa</a><p style="margin-top:10px">Emails et SMS pour e-commerces.</p></div>
-<p>Rivéa — Colin Lozé, entrepreneur individuel (immatriculation en cours), 5 avenue de Biarritz, 40130 Capbreton.<br>Contact : <a href="mailto:colin@agencerivea.com">colin@agencerivea.com</a><br>Hébergement : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr St, San Francisco, CA 94107, États-Unis.<br>Confidentialité : les informations envoyées servent uniquement à préparer votre audit. Ce site n’utilise aucun cookie de suivi. Pour toute demande d’accès ou de suppression : colin@agencerivea.com.</p>
+<div class="wrap">
+<div class="fgrid">
+<div><h3>Le premier achat n'est qu'un <em>début.</em></h3><a class="btn btn-red" href="#audit">Audit offert <span class="ar" aria-hidden="true">→</span></a></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:colin@agencerivea.com">colin@agencerivea.com</a></li><li>5 avenue de Biarritz<br>40130 Capbreton, France</li></ul></div>
+<div><h4>Navigation</h4><ul><li><a href="#methode">Méthode</a></li><li><a href="#sequences">Séquences</a></li><li><a href="#calcul">Calculateur</a></li><li><a href="#tarifs">Tarifs</a></li><li><a href="#faq">Questions</a></li></ul></div>
+</div>
+<div class="wm giant" aria-hidden="true">riv<span class="e">e</span>a</div>
+<div class="legal">
+<p style="margin:0;max-width:760px">Rivéa — Colin Lozé, entrepreneur individuel (immatriculation en cours), 5 avenue de Biarritz, 40130 Capbreton. Contact : colin@agencerivea.com. Hébergement : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr St, San Francisco, CA 94107, États-Unis. Confidentialité : les informations envoyées servent uniquement à préparer votre audit. Ce site n'utilise aucun cookie de suivi. Pour toute demande d'accès ou de suppression : colin@agencerivea.com.</p>
+<p style="margin:0">© 2026 Rivéa</p>
+</div>
 </div>
 </footer>
 
 <script>
-{
-const seq=[
-["Bienvenue","3 emails après l'inscription : votre histoire, vos best-sellers, les avis clients."],
-["Panier abandonné","3 emails et 1 SMS, à 1 h, 24 h et 72 h."],
-["Paiement abandonné","Pour ceux qui ont rempli leur adresse mais pas payé."],
-["Produit consulté","Le produit regardé revient dans sa boîte mail le lendemain."],
-["Après achat","Merci, conseils d'utilisation, suivi de commande."],
-["Vente additionnelle","Le produit qui va avec ce qu'ils viennent d'acheter."],
-["Réachat","Le rappel quand le produit est bientôt fini."],
-["Demande d'avis","Des avis clients en plus, sans y penser."],
-["Clients inactifs","Une relance à 90 et 120 jours pour les faire revenir."],
-["VIP et anniversaire","Un geste pour vos meilleurs clients."]];
-document.getElementById('seq').innerHTML=seq.map((s,i)=>`<li><span class="n">${String(i+1).padStart(2,'0')}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join('');
+(()=>{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
+const fmt=n=>nf.format(n).replace(/\u202f/g,'\u00a0');const eur=n=>fmt(Math.round(n))+'\u00a0€';
 
+/* navigation */
+const nav=$('nav');const onS=()=>nav.classList.toggle('scrolled',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+
+/* halo qui suit la souris */
+const hero=document.querySelector('.hero');
+if(!RM)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
+
+/* démonstration : ventes récupérées */
+const ev=[["Commande récupérée","Panier abandonné · relance +1 h",128],["Premier achat","Bienvenue · email 2",64],["Commande récupérée","Paiement abandonné · +30 min",92],["Deuxième commande","Réachat · rappel J+45",57],["Vente additionnelle","Après-achat · J+10",39],["Client revenu","Clients inactifs · J+90",76],["Commande récupérée","Panier abandonné · SMS +24 h",143],["Commande anniversaire","VIP · anniversaire",88]];
+const cards=$('cards'),tot=$('tot');let total=0,shown=0,k=0;
+function animTo(to){const from=shown,t0=performance.now(),d=900;const f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/d)),e=1-Math.pow(1-p,3);shown=from+(to-from)*e;tot.textContent=eur(shown);if(p<1)requestAnimationFrame(f)};RM?(shown=to,tot.textContent=eur(to)):requestAnimationFrame(f)}
+function push(){const x=ev[k++%ev.length];const c=document.createElement('div');c.className='card';c.innerHTML='<div class="ic"><span class="slash"></span></div><div><p>'+x[0]+'</p><small>'+x[1]+'</small></div><span class="amt">+'+x[2]+' €</span>';cards.prepend(c);while(cards.children.length>5)cards.lastChild.remove();total+=x[2];animTo(total)}
+for(let i=0;i<3;i++)push();
+if(!RM)setInterval(()=>{if(!document.hidden)push()},2600);
+
+/* apparition au défilement + compteurs */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-count]').forEach(count)}),{threshold:.18});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+function count(el){const to=+el.dataset.count;if(RM){el.textContent=to;return}const t0=performance.now(),d=1400;const f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/d));el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+/* méthode : étape active */
+const lis=[...document.querySelectorAll('#stepsnav li')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.step;lis.forEach((l,j)=>l.classList.toggle('on',j===i))}}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.step').forEach(s=>so.observe(s));
+
+/* séquences */
+const seq=[
+["Bienvenue","J+0, J+2, J+5","Bienvenue chez nous","Notre histoire, nos best-sellers, et une attention pour vous.","Ravis de vous compter parmi nous.","Voici qui nous sommes, ce que nos clients préfèrent, et un petit cadeau pour votre première commande.","DÉCOUVRIR LA BOUTIQUE"],
+["Panier abandonné","+1 h, +24 h, +72 h et 1 SMS","Vous avez oublié quelque chose","Votre panier est toujours là.","Votre panier vous attend.","Nous l'avons mis de côté, au cas où. Il reste quelques pièces dans votre taille.","REPRENDRE MA COMMANDE"],
+["Paiement abandonné","+30 min","Un souci avec le paiement ?","Il ne manque qu'une étape.","Il ne manque qu'une étape.","Votre adresse est enregistrée : un clic suffit pour finaliser votre commande.","FINALISER MA COMMANDE"],
+["Produit consulté","J+1","Il vous a tapé dans l'œil ?","Le produit que vous regardiez hier.","Toujours en tête ?","Le produit que vous regardiez hier, et ce que nos clients en disent.","REVOIR LE PRODUIT"],
+["Après achat","J+0, J+3","Merci, sincèrement","Votre commande est en route.","Votre commande est en route.","Et voici comment en profiter au mieux dès sa réception.","SUIVRE MA COMMANDE"],
+["Vente additionnelle","J+10","Ça irait parfaitement avec","Choisi pour aller avec votre achat.","Le complément idéal.","Sélectionné pour aller avec votre dernière commande.","VOIR LA SÉLECTION"],
+["Réachat","Selon la durée du produit","Bientôt à court ?","On vous le renvoie ?","On vous le renvoie ?","D'après votre dernière commande, il devrait bientôt être terminé.","RECOMMANDER"],
+["Demande d'avis","J+14","Alors, verdict ?","30 secondes pour aider les autres.","Alors, verdict ?","Trente secondes pour aider les prochains clients à choisir.","DONNER MON AVIS"],
+["Clients inactifs","J+90, J+120","Ça fait longtemps","Les nouveautés depuis votre visite.","Vous nous manquez.","Les nouveautés depuis votre dernière visite, et une attention pour votre retour.","VOIR LES NOUVEAUTÉS"],
+["VIP et anniversaire","Le jour J","Joyeux anniversaire","Un cadeau, rien que pour vous.","Un cadeau, rien que pour vous.","Merci d'être là. Votre attention vous attend jusqu'à la fin du mois.","OUVRIR MON CADEAU"]];
+const list=$('seqlist'),mail=$('mail');
+list.innerHTML=seq.map((s,i)=>'<li><button type="button" aria-pressed="'+(i===1)+'" data-i="'+i+'"><span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="t">'+s[0]+'</span><span class="w">'+s[1]+'</span></button></li>').join('');
+function show(i,anim){const s=seq[i];const set=()=>{$('m-subj').textContent=s[2];$('m-pre').textContent=s[3];$('m-h').textContent=s[4];$('m-p').textContent=s[5];$('m-cta').textContent=s[6];$('m-when').textContent=s[1].split(',')[0];mail.classList.remove('swap')};list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));if(anim&&!RM){mail.classList.add('swap');setTimeout(set,260)}else set()}
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+show(1,false);
+
+/* calculateur */
+function fill(el){el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%')}
+function calc(){const v=+$('v').value,c=+$('c').value/100,p=+$('p').value;
+$('vo').textContent=fmt(v);$('co').textContent=String((c*100).toFixed(1)).replace('.',',')+' %';$('po').textContent=eur(p);
+const orders=v*c,lost=orders/0.3*0.7,lo=lost*.05*p,hi=lost*.10*p;
+$('out').innerHTML=eur(lo)+' <em>à</em> '+eur(hi);$('year').textContent=eur(lo*12)+' à '+eur(hi*12);
+$('rows').innerHTML=[["Commandes par mois",fmt(Math.round(orders))],["Paniers abandonnés",fmt(Math.round(lost))],["Commandes récupérables",fmt(Math.round(lost*.05))+' à '+fmt(Math.round(lost*.10))]].map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
+['v','c','p'].forEach(id=>fill($(id)))}
+['v','c','p'].forEach(id=>$(id).addEventListener('input',calc));calc();
+
+/* FAQ */
 const faqs=[
 ["Shopify fait déjà des emails automatiques, non ?","Shopify fournit l'outil et un email de panier abandonné par défaut. L'outil n'écrit rien, ne trie pas vos clients et n'envoie pas de campagnes. On garde votre outil et on s'occupe de tout le reste."],
 ["On mise surtout sur la publicité.","Justement : chaque visiteur vous coûte cher. Les emails récupèrent ceux qui repartent sans acheter, sans toucher à votre budget pub."],
@@ -315,29 +594,16 @@ const faqs=[
 ["Combien de temps ça me prend ?","Environ 30 minutes le premier mois pour nous donner les accès et valider les emails. Ensuite, quelques minutes par semaine pour valider les campagnes."],
 ["Et mes données clients ?","Elles restent dans vos outils. Nous y accédons avec un compte collaborateur, sans jamais les exporter, et nous retirons nos accès à la fin du contrat. Un accord de traitement des données (RGPD) est inclus au contrat."],
 ["Comment est calculée la commission ?","On mesure, avant de commencer, ce que vos emails rapportent en moyenne sur 3 mois. La commission ne porte que sur ce qui dépasse cette moyenne, d'après les chiffres de votre propre outil."]];
-document.getElementById('faqs').innerHTML=faqs.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+$('faqs').innerHTML=faqs.map(q=>'<details class="rv"><summary>'+q[0]+'<span class="pl" aria-hidden="true"></span></summary><p>'+q[1]+'</p></details>').join('');
+document.querySelectorAll('#faqs .rv').forEach(el=>io.observe(el));
 
-const nf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
-const eur=n=>nf.format(Math.round(n))+' €';
-const $=id=>document.getElementById(id);
-function calc(){
-const v=+$('v').value,c=+$('c').value/100,p=+$('p').value;
-$('vo').textContent=nf.format(v);$('co').textContent=String(c*100).replace('.',',')+' %';$('po').textContent=eur(p);
-const orders=v*c,carts=orders/0.3,lost=carts*0.7;
-const lo=lost*0.05*p,hi=lost*0.10*p;
-$('out').textContent=eur(lo)+' à '+eur(hi);
-$('rows').innerHTML=[["Commandes par mois",nf.format(orders)],["Paniers abandonnés",nf.format(lost)],["Commandes récupérables",nf.format(lost*0.05)+' à '+nf.format(lost*0.10)],["Sur un an",eur(lo*12)+' à '+eur(hi*12)]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
-}
-['v','c','p'].forEach(id=>$(id).addEventListener('input',calc));calc();
-
-$('f').addEventListener('submit',e=>{
-e.preventDefault();const f=e.target,ok=$('ok');
-const bad=[...f.elements].find(x=>x.required&&!x.checkValidity());
-if(bad){bad.focus();bad.reportValidity&&bad.reportValidity();return}
-ok.style.display='block';
-const d=Object.fromEntries(new FormData(f));const body='Bonjour Colin,\n\nJe souhaite recevoir l\'audit gratuit de mes emails.\n\nPrénom : '+d.prenom+'\nEmail : '+d.email+'\nBoutique : '+d.site+'\n';location.href='mailto:colin@agencerivea.com?subject='+encodeURIComponent('Audit gratuit – '+d.site)+'&body='+encodeURIComponent(body);ok.textContent='Votre messagerie s\'ouvre avec la demande pré-remplie : il ne reste qu\'à l\'envoyer. Rien ne s\'ouvre ? Écrivez à colin@agencerivea.com.';
-});
-}
+/* formulaire : ouvre la messagerie */
+$('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target,ok=$('ok');
+const bad=[...f.elements].find(x=>x.required&&!x.checkValidity());if(bad){bad.focus();bad.reportValidity&&bad.reportValidity();return}
+const d=Object.fromEntries(new FormData(f));const body='Bonjour Colin,\n\nJe souhaite recevoir l\'audit offert de mes emails.\n\nPrénom : '+d.prenom+'\nEmail : '+d.email+'\nBoutique : '+d.site+'\n';
+location.href='mailto:colin@agencerivea.com?subject='+encodeURIComponent('Audit offert – '+d.site)+'&body='+encodeURIComponent(body);
+ok.style.display='block';ok.textContent='Votre messagerie s\'ouvre avec la demande pré-remplie : il ne reste qu\'à l\'envoyer. Rien ne s\'ouvre ? Écrivez à colin@agencerivea.com.'});
+})();
 </script>
 </body>
 </html>
