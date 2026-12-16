@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rivéa — emails pour e-commerces</title>
+<meta name="claude:search" content="Site vitrine d'une agence d'emails et SMS automatiques pour boutiques en ligne françaises. Le visiteur découvre les relances installées, estime ses ventes perdues avec un calculateur et demande un audit gratuit. Style suisse noir, blanc et rouge, avec une maquette de boîte mail.">
+<meta name="description" content="Rivéa installe et gère les emails et SMS automatiques des e-commerces français. Audit gratuit, et les 2 premiers mois vous ne payez que sur les ventes en plus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);
+--line:light-dark(#e6e6e6,#262626);--red:light-dark(#e4002b,#ff2d4f);--band:light-dark(#111,#1a1a1a);
+--card:light-dark(#fff,#161616);--soft:light-dark(#f5f5f5,#141414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.2vw,48px);letter-spacing:-.015em}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:36em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.small{font-size:13.5px;color:var(--mute)}
+section{padding:clamp(64px,9vw,120px) 0;border-top:4px solid var(--ink)}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:112%;font-size:21px;text-decoration:none}
+.logo i{width:22px;height:22px;background:var(--red);display:block}
+nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:600;font-size:15px}
+nav a:not(.btn):hover{color:var(--red)}
+nav .btn{min-height:44px;padding:0 18px}
+@media(max-width:760px){nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{border:0;padding:clamp(40px,7vw,96px) 0 clamp(56px,8vw,110px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 18px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .lead{margin-top:22px}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+
+/* inbox mockup */
+.inbox{background:var(--card);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.inbox .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:700}
+.inbox .bar span{font-weight:500;font-size:13px;color:var(--mute)}
+.mail{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;padding:16px 18px;border-bottom:1px solid var(--line);align-items:start}
+.mail .t{font-size:12px;font-weight:700;background:var(--soft);padding:4px 8px;white-space:nowrap}
+.mail b{display:block;font-size:15.5px}
+.mail p{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mail .r{font-weight:800;color:var(--red);font-size:15px;white-space:nowrap}
+.inbox .tot{display:flex;justify-content:space-between;align-items:baseline;padding:18px;background:var(--band);color:#fff}
+.inbox .tot strong{font-size:clamp(28px,3.4vw,38px);font-stretch:112%}
+.inbox+.small{margin-top:10px}
+
+/* chiffres */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:48px}
+.facts div{border-top:1px solid var(--line);padding-top:18px}
+.facts strong{display:block;font-size:clamp(52px,7vw,92px);line-height:1;font-stretch:112%;color:var(--red);font-weight:800;margin-bottom:12px}
+@media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:end}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* séquences */
+.seq{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,72px)}
+.seq li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:14px;padding:20px 0;border-top:1px solid var(--line)}
+.seq .n{font-weight:800;font-stretch:112%;font-size:28px;line-height:1;color:var(--red)}
+.seq p{color:var(--mute);margin-top:4px}
+@media(max-width:760px){.seq{grid-template-columns:minmax(0,1fr)}}
+
+/* calculateur */
+.calc{background:var(--band);color:#fff;border-top:0}
+.calc .lead{color:#bdbdbd}
+.calc .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);margin-top:44px}
+@media(max-width:900px){.calc .grid{grid-template-columns:minmax(0,1fr)}}
+.field{margin-bottom:26px}
+.field label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px}
+.field output{color:#ff4d6a;font-stretch:112%}
+input[type=range]{width:100%;height:44px;accent-color:#ff2d4f;background:transparent}
+.res{border-top:1px solid #333;padding-top:22px}
+.res strong{display:block;font-size:clamp(44px,6.5vw,84px);font-stretch:112%;line-height:1;color:#ff4d6a;margin:8px 0 16px}
+.res .rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #2a2a2a}
+.res .rows b{white-space:nowrap}
+.calc .small{color:#9a9a9a;margin-top:16px}
+
+/* étapes */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:48px;counter-reset:s}
+.steps div{border-top:4px solid var(--red);padding-top:20px}
+.steps em{font-style:normal;font-weight:700;color:var(--red);font-size:14px;display:block;margin-bottom:8px}
+.steps p{color:var(--mute);margin-top:10px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* prix */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:48px;border:1px solid var(--line)}
+.plan{padding:30px clamp(20px,2.4vw,32px);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.plan:first-child{border-left:0;background:var(--soft);box-shadow:inset 0 4px 0 var(--red)}
+.plan .tag{align-self:flex-start;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.plan .p{font-size:clamp(34px,3.6vw,46px);font-weight:800;font-stretch:112%;line-height:1}
+.plan .p small{font-size:16px;font-weight:600;color:var(--mute);font-stretch:100%}
+.plan ul{margin:0;padding-left:1.1em;color:var(--mute)}
+.plan ul li{margin:4px 0}
+.plan .btn{margin-top:auto}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan{border-left:0;border-top:1px solid var(--line)}.plan:first-child{border-top:0}}
+.note{margin-top:22px;max-width:60em}
+
+/* faq */
+.faq{margin-top:40px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-weight:700;font-size:18px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--red);font-size:26px;line-height:1;font-weight:800}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding:0 0 22px;max-width:62em}
+
+/* audit */
+.audit{background:var(--red);color:#fff;border-top:0}
+.audit .lead{color:#ffe1e6}
+.audit .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+@media(max-width:900px){.audit .w{grid-template-columns:minmax(0,1fr)}}
+.audit ul{margin:24px 0 0;padding-left:1.1em}
+.audit li{margin:6px 0}
+form{background:#fff;color:#111;padding:clamp(22px,3vw,34px);display:grid;gap:16px}
+form label{display:grid;gap:6px;font-weight:700;font-size:15px}
+form input{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border:1.5px solid #cfcfcf;background:#fff;color:#111;border-radius:0}
+form input:focus-visible{outline:3px solid #111;outline-offset:0;border-color:#111}
+form .btn{background:#111;width:100%}
+form .small{color:#555}
+#ok{display:none;background:#111;color:#fff;padding:14px;font-weight:600}
+
+footer{border-top:4px solid var(--ink);padding:40px 0 60px}
+footer .w{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:flex-start}
+footer p{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="w">
+<a class="logo" href="#top" aria-label="Rivéa, retour en haut"><i></i>Rivéa</a>
+<nav aria-label="Navigation principale">
+<a href="#relances">Ce qu'on installe</a>
+<a href="#calcul">Calculateur</a>
+<a href="#prix">Prix</a>
+<a href="#faq">Questions</a>
+<a class="btn" href="#audit">Audit gratuit</a>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<section class="hero">
+<div class="w">
+<div>
+<h1>Vos visiteurs partent sans acheter. <em>On les fait revenir.</em></h1>
+<p class="lead">Rivéa installe et gère les emails et SMS automatiques des boutiques en ligne : panier abandonné, bienvenue, réachat, clients inactifs. Vous payez déjà pour faire venir ce trafic ; on transforme ceux qui repartent en ventes.</p>
+<div class="acts">
+<a class="btn" href="#audit">Recevoir mon audit gratuit</a>
+<a class="btn ghost" href="#calcul">Estimer mes ventes perdues</a>
+</div>
+<p class="small">Les 2 premiers mois, vous ne payez que sur les ventes en plus. S'il n'y en a pas, vous ne payez rien.</p>
+</div>
+<div>
+<div class="inbox" aria-label="Exemple de séquence de relance">
+<div class="bar">Panier abandonné <span>séquence automatique</span></div>
+<div class="mail"><span class="t">+1 h</span><div><b>Votre panier vous attend</b><p>Le pull Aran en laine recyclée est toujours là.</p></div><span class="r">+64 €</span></div>
+<div class="mail"><span class="t">+24 h</span><div><b>Plus que 2 tailles M</b><p>Ils partent vite cette semaine. On vous le garde ?</p></div><span class="r">+128 €</span></div>
+<div class="mail"><span class="t">+72 h</span><div><b>−10 % jusqu'à ce soir minuit</b><p>Un petit coup de pouce pour finaliser votre commande.</p></div><span class="r">+57 €</span></div>
+<div class="mail"><span class="t">J+7</span><div><b>Comment entretenir votre pull</b><p>3 gestes simples, et ce qui va parfaitement avec.</p></div><span class="r">+39 €</span></div>
+<div class="tot"><span>Ventes récupérées</span><strong>288 €</strong></div>
+</div>
+<p class="small">Exemple illustratif, pas un résultat client.</p>
+</div>
+</div>
+</section>
+
+<section id="probleme">
+<div class="w">
+<div class="two">
+<h2>Le trafic coûte de plus en plus cher. La plupart repart les mains vides.</h2>
+<p class="lead">Beaucoup de boutiques se contentent de l'email de panier abandonné proposé par défaut. Le reste du parcours n'envoie rien. C'est là que se perdent les ventes.</p>
+</div>
+<div class="facts">
+<div><strong>≈70 %</strong><p>des paniers en ligne sont abandonnés avant le paiement, en moyenne (Baymard Institute, compilation d'études).</p></div>
+<div><strong>10</strong><p>séquences automatiques qu'on installe, là où la plupart des boutiques en ont une ou deux.</p></div>
+<div><strong>3 sem.</strong><p>pour tout installer. Ensuite, les relances tournent seules, 24 h sur 24.</p></div>
+</div>
+</div>
+</section>
+
+<section id="relances">
+<div class="w">
+<div class="two">
+<h2>Ce qu'on installe dans votre boutique</h2>
+<p class="lead">Sur votre outil actuel (Shopify Email, Klaviyo, Brevo…). On écrit, on met en page à vos couleurs, on programme. Vous validez chaque email.</p>
+</div>
+<ol class="seq" id="seq"></ol>
+</div>
+</section>
+
+<section class="calc" id="calcul">
+<div class="w">
+<h2>Combien vous perdez chaque mois ?</h2>
+<p class="lead" style="margin-top:18px">Déplacez les curseurs. Le calcul ne porte que sur les paniers abandonnés, avec des hypothèses prudentes.</p>
+<div class="grid">
+<div>
+<div class="field"><label for="v">Visiteurs par mois <output id="vo"></output></label><input id="v" type="range" min="5000" max="500000" step="5000" value="60000"></div>
+<div class="field"><label for="c">Taux de conversion <output id="co"></output></label><input id="c" type="range" min="0.5" max="4" step="0.1" value="1.5"></div>
+<div class="field"><label for="p">Panier moyen <output id="po"></output></label><input id="p" type="range" min="20" max="300" step="5" value="65"></div>
+</div>
+<div class="res" aria-live="polite">
+<span>Ventes récupérables par mois</span>
+<strong id="out"></strong>
+<div class="rows" id="rows"></div>
+<p class="small">Hypothèses : 70 % des paniers abandonnés (Baymard) ; 5 à 10 % récupérés avec 3 relances. Estimation indicative, pas une promesse de résultat.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="methode">
+<div class="w">
+<h2>Comment ça se passe</h2>
+<div class="steps">
+<div><em>Jour 1</em><h3>Audit gratuit</h3><p>On teste votre boutique comme un client : inscription, panier abandonné, achat. Vous recevez 2 pages avec ce qui manque, ce que ça coûte, et 3 emails refaits à vos couleurs.</p></div>
+<div><em>Semaines 1 à 3</em><h3>Installation</h3><p>Pop-up d'inscription, 10 séquences, tri des contacts. Vous nous donnez un accès collaborateur, vous validez les emails. 30 minutes de votre temps au total.</p></div>
+<div><em>Chaque mois</em><h3>Gestion et résultats</h3><p>4 à 8 campagnes par mois, tests, et un rapport d'une page : ce que les emails ont rapporté par rapport à avant.</p></div>
+</div>
+</div>
+</section>
+
+<section id="prix">
+<div class="w">
+<div class="two">
+<h2>Vous payez sur ce qu'on vous rapporte</h2>
+<p class="lead">Un fixe pour le travail, une commission sur le chiffre d'affaires email en plus par rapport à avant notre arrivée. Pas de ventes en plus, pas de commission.</p>
+</div>
+<div class="plans">
+<div class="plan"><span class="tag">3 places</span><h3>Lancement</h3><div class="p">0 € <small>de fixe, 2 mois</small></div><p>puis formule Standard</p><ul><li>15 % des ventes email en plus</li><li>Installation complète offerte</li><li>Engagement 3 mois</li></ul><a class="btn" href="#audit">Demander l'audit</a></div>
+<div class="plan"><h3>Standard</h3><div class="p">1 200 € <small>HT / mois</small></div><p>Boutiques de 1 à 5 M€ de CA</p><ul><li>10 % des ventes email en plus</li><li>10 séquences + 4 à 8 campagnes/mois</li><li>Rapport mensuel</li></ul><a class="btn ghost" href="#audit">Demander l'audit</a></div>
+<div class="plan"><h3>Premium</h3><div class="p">2 500 € <small>HT / mois</small></div><p>Boutiques de 5 à 20 M€ de CA</p><ul><li>8 % des ventes email en plus</li><li>SMS inclus</li><li>Vidéos publicitaires courtes</li></ul><a class="btn ghost" href="#audit">Demander l'audit</a></div>
+</div>
+<p class="small note">Ventes email en plus = chiffre d'affaires attribué aux emails et SMS par votre outil, moins la moyenne des 3 mois précédant notre arrivée. Installation offerte avec 3 mois d'engagement, sinon 1 500 € HT. Commission plafonnable.</p>
+</div>
+</section>
+
+<section id="faq">
+<div class="w">
+<h2>Vos questions</h2>
+<div class="faq" id="faqs"></div>
+</div>
+</section>
+
+<section class="audit" id="audit">
+<div class="w">
+<div>
+<h2>Votre audit gratuit en 48 h</h2>
+<p class="lead" style="margin-top:18px">On teste votre boutique comme un vrai client et on vous envoie ce qu'on a trouvé. Sans engagement.</p>
+<ul>
+<li>Les relances qui manquent, testées une par une</li>
+<li>L'estimation des ventes perdues chaque mois</li>
+<li>3 emails refaits à vos couleurs</li>
+</ul>
+</div>
+<form id="f" novalidate>
+<label>Votre prénom<input name="prenom" autocomplete="given-name" required></label>
+<label>Email professionnel<input name="email" type="email" autocomplete="email" required></label>
+<label>Adresse de votre boutique<input name="site" type="url" inputmode="url" placeholder="https://" required></label>
+<button class="btn" type="submit">Recevoir mon audit gratuit</button>
+<p id="ok" role="status"></p>
+<p class="small">Vos informations servent uniquement à préparer et envoyer votre audit. Aucune revente, aucune newsletter sans votre accord.</p>
+</form>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="w">
+<div><a class="logo" href="#top"><i></i>Rivéa</a><p style="margin-top:10px">Emails et SMS pour e-commerces.</p></div>
+<p>Rivéa — Colin Lozé, entrepreneur individuel (immatriculation en cours).<br>Contact : <a href="mailto:colin@agencerivea.com">colin@agencerivea.com</a><br>Hébergement : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr St, San Francisco, CA 94107, États-Unis.<br>Confidentialité : les informations envoyées servent uniquement à préparer votre audit. Ce site n’utilise aucun cookie de suivi. Pour toute demande d’accès ou de suppression : colin@agencerivea.com.</p>
+</div>
+</footer>
+
+<script>
+{
+const seq=[
+["Bienvenue","3 emails après l'inscription : votre histoire, vos best-sellers, les avis clients."],
+["Panier abandonné","3 emails et 1 SMS, à 1 h, 24 h et 72 h."],
+["Paiement abandonné","Pour ceux qui ont rempli leur adresse mais pas payé."],
+["Produit consulté","Le produit regardé revient dans sa boîte mail le lendemain."],
+["Après achat","Merci, conseils d'utilisation, suivi de commande."],
+["Vente additionnelle","Le produit qui va avec ce qu'ils viennent d'acheter."],
+["Réachat","Le rappel quand le produit est bientôt fini."],
+["Demande d'avis","Des avis clients en plus, sans y penser."],
+["Clients inactifs","Une relance à 90 et 120 jours pour les faire revenir."],
+["VIP et anniversaire","Un geste pour vos meilleurs clients."]];
+document.getElementById('seq').innerHTML=seq.map((s,i)=>`<li><span class="n">${String(i+1).padStart(2,'0')}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join('');
+
+const faqs=[
+["Shopify fait déjà des emails automatiques, non ?","Shopify fournit l'outil et un email de panier abandonné par défaut. L'outil n'écrit rien, ne trie pas vos clients et n'envoie pas de campagnes. On garde votre outil et on s'occupe de tout le reste."],
+["On mise surtout sur la publicité.","Justement : chaque visiteur vous coûte cher. Les emails récupèrent ceux qui repartent sans acheter, sans toucher à votre budget pub."],
+["Vous avez des références ?","Nous démarrons : vous seriez parmi nos 3 premiers clients. C'est pour ça que la formule Lancement n'a pas de fixe pendant 2 mois. Vous ne payez que s'il y a des ventes en plus."],
+["Combien de temps ça me prend ?","Environ 30 minutes le premier mois pour nous donner les accès et valider les emails. Ensuite, quelques minutes par semaine pour valider les campagnes."],
+["Et mes données clients ?","Elles restent dans vos outils. Nous y accédons avec un compte collaborateur, sans jamais les exporter, et nous retirons nos accès à la fin du contrat. Un accord de traitement des données (RGPD) est inclus au contrat."],
+["Comment est calculée la commission ?","On mesure, avant de commencer, ce que vos emails rapportent en moyenne sur 3 mois. La commission ne porte que sur ce qui dépasse cette moyenne, d'après les chiffres de votre propre outil."]];
+document.getElementById('faqs').innerHTML=faqs.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+const nf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
+const eur=n=>nf.format(Math.round(n))+' €';
+const $=id=>document.getElementById(id);
+function calc(){
+const v=+$('v').value,c=+$('c').value/100,p=+$('p').value;
+$('vo').textContent=nf.format(v);$('co').textContent=String(c*100).replace('.',',')+' %';$('po').textContent=eur(p);
+const orders=v*c,carts=orders/0.3,lost=carts*0.7;
+const lo=lost*0.05*p,hi=lost*0.10*p;
+$('out').textContent=eur(lo)+' à '+eur(hi);
+$('rows').innerHTML=[["Commandes par mois",nf.format(orders)],["Paniers abandonnés",nf.format(lost)],["Commandes récupérables",nf.format(lost*0.05)+' à '+nf.format(lost*0.10)],["Sur un an",eur(lo*12)+' à '+eur(hi*12)]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+}
+['v','c','p'].forEach(id=>$(id).addEventListener('input',calc));calc();
+
+$('f').addEventListener('submit',e=>{
+e.preventDefault();const f=e.target,ok=$('ok');
+const bad=[...f.elements].find(x=>x.required&&!x.checkValidity());
+if(bad){bad.focus();bad.reportValidity&&bad.reportValidity();return}
+ok.style.display='block';
+const d=Object.fromEntries(new FormData(f));const body='Bonjour Colin,\n\nJe souhaite recevoir l\'audit gratuit de mes emails.\n\nPrénom : '+d.prenom+'\nEmail : '+d.email+'\nBoutique : '+d.site+'\n';location.href='mailto:colin@agencerivea.com?subject='+encodeURIComponent('Audit gratuit – '+d.site)+'&body='+encodeURIComponent(body);ok.textContent='Votre messagerie s\'ouvre avec la demande pré-remplie : il ne reste qu\'à l\'envoyer. Rien ne s\'ouvre ? Écrivez à colin@agencerivea.com.';
+});
+}
+</script>
+</body>
+</html>
