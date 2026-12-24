@@ -593,7 +593,7 @@ const faqs=[
 ["Pourquoi vous faire confiance ?","Parce que vous jugez sur du concret avant de signer : on teste votre boutique et on vous montre l'audit, avec 3 emails réécrits pour vous. Et avec la formule Partenaire, pas de fixe pendant 2 mois : vous ne payez que s'il y a des ventes en plus."],
 ["Combien de temps ça me prend ?","Environ 30 minutes le premier mois pour nous donner les accès et valider les emails. Ensuite, quelques minutes par semaine pour valider les campagnes."],
 ["Et mes données clients ?","Elles restent dans vos outils. Nous y accédons avec un compte collaborateur, sans jamais les exporter, et nous retirons nos accès à la fin du contrat. Un accord de traitement des données (RGPD) est inclus au contrat."],
-["Comment est calculée la commission ?","On mesure, avant de commencer, ce que vos emails rapportent en moyenne sur 3 mois. La commission ne porte que sur ce qui dépasse cette moyenne, d'après les chiffres de votre propre outil."]];
+["Comment est calculée la commission ?","On mesure, avant de commencer, ce que vos emails rapportent en moyenne sur 3 mois, sans compter novembre et décembre, gonflés par le Black Friday et Noël. La commission ne porte que sur ce qui dépasse cette moyenne, d'après les chiffres de votre propre outil."]];
 $('faqs').innerHTML=faqs.map(q=>'<details class="rv"><summary>'+q[0]+'<span class="pl" aria-hidden="true"></span></summary><p>'+q[1]+'</p></details>').join('');
 document.querySelectorAll('#faqs .rv').forEach(el=>io.observe(el));
 
